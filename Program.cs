@@ -1,13 +1,25 @@
+using System.Text;
+
+namespace CoffeeMakerProgram
+{
     internal class Program
     {
-    static void Main()
-    {
-        string[] types = { "Espresso", "Americano", "Latte" };
-        int[] prices = { 20, 30, 40 };
+        static void Main()
+        {
+            Console.OutputEncoding = Encoding.UTF8;
 
-        CoffeeMaker myMaker = new CoffeeMaker (types, prices);
+            string[] types = [ "Espresso", "Americano", "Latte", "Capuchino" ];
+            int[] prices = [ 20, 30, 40 ];
 
-        myMaker.Choose("Latte", "big");
-        myMaker.Make();
+
+            CoffeeMaker myMaker = new CoffeeMaker(types, prices);
+
+            Console.WriteLine("There are such kind of cofee");
+            for (int i=0; i < myMaker.CoffeeTypes.Length; i++)
+                Console.WriteLine(myMaker.CoffeeTypes[i]);
+
+            myMaker.Choose("Latte", "big");
+            myMaker.Make();
+        }
     }
 }
